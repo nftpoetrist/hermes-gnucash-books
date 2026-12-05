@@ -1,0 +1,8 @@
+[project]
+name = "hermes-gnucash-books"
+version = "0.1.0"
+description = "Hermes Agent plugin: read GnuCash books offline, with balances computed as GnuCash computes them"
+requires-python = ">=3.11"
+license = "MIT"
+# Standard library only (xml.parsers.expat, gzip, sqlite3).
+dependencies = []

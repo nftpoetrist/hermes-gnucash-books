@@ -1,0 +1,29 @@
+name: gnucash-books
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+description: Read your GnuCash books offline (XML or SQLite) - account balances computed as GnuCash computes them, registers and transaction search; read-only
+author: nftpoetrist
+license: MIT
+homepage: https://github.com/nftpoetrist/hermes-gnucash-books
+tags: [gnucash, accounting, finance, bookkeeping, offline, read-only]
+requires_hermes: ">=0.23.4"
+provides_tools:
+  - gnucash_list
+  - gnucash_accounts
+  - gnucash_transactions
+config_schema:
+  books:
+    type: list
+    default: []
+    description: >-
+      GnuCash books (.gnucash files in XML, compressed XML or SQLite format; .xac also accepted) or
+      folders holding them (not their subfolders). Backups GnuCash makes beside a book
+      (name.YYYYMMDDhhmmss.gnucash) are skipped. Each book's id is its file name without the extension.
+  reversed_balances:
+    type: string
+    default: credit
+    description: >-
+      Which account types have their balance sign reversed, as GnuCash's "Reverse Balanced Accounts"
+      preference: credit (GnuCash's default - income, liabilities and equity show as positive),
+      income_expense, or none.
